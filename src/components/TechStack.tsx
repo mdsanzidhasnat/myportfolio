@@ -13,16 +13,27 @@ import {
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
+  "/images/optimized/react.webp",
+  "/images/optimized/next2.webp",
+  "/images/optimized/node2.webp",
   "/images/express.webp",
   "/images/mongo.webp",
   "/images/mysql.webp",
-  "/images/typescript.webp",
+  "/images/optimized/typescript.webp",
   "/images/javascript.webp",
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
+
+let textures: THREE.Texture[] = [];
+const loadTextures = () => {
+  if (textures.length === 0) {
+    textures = imageUrls.map((url) => {
+      const texture = textureLoader.load(url);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return texture;
+    });
+  }
+  return textures;
+};
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
@@ -152,7 +163,8 @@ const TechStack = () => {
     };
   }, []);
   const materials = useMemo(() => {
-    return textures.map(
+    const loadedTextures = loadTextures();
+    return loadedTextures.map(
       (texture) =>
         new THREE.MeshPhysicalMaterial({
           map: texture,

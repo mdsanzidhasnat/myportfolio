@@ -62,13 +62,13 @@ const setCharacter = (
           },
           undefined,
           (error) => {
-            console.error("Error loading GLTF model:", error);
+            if (import.meta.env.DEV) console.error("Error loading GLTF model:", error);
             reject(error);
           }
         );
       } catch (err) {
         reject(err);
-        console.error(err);
+        if (import.meta.env.DEV) console.error(err);
       }
     });
   };
